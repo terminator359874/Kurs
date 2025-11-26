@@ -5,8 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="Оформление заказа"
-    Width="1000" Height="700">
+    Title="Оформление заказа">
 
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
@@ -20,137 +19,43 @@
 
             <Border BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="10" Padding="20">
                 <StackPanel>
+
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                        <Ellipse Width="25" Height="25" Fill="White" Stroke="Red" StrokeThickness="2"/>
+                        <!-- Красный кружок с количеством товаров -->
+                        <Border x:Name="HeaderQuantityBadge" Width="25" Height="25" CornerRadius="12" Background="Red">
+                            <TextBlock x:Name="HeaderQuantityText" Text="0" Foreground="White" 
+                                      FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
                         <TextBlock Text="Товары в корзине" FontSize="16" FontWeight="Bold" Margin="10,0,0,0"/>
                     </StackPanel>
 
+                    <!-- ===== АКЦИИ И СКИДКИ ===== -->
+                    <Border Background="#FFF3E0" BorderBrush="#FF9800" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="🎁 Акции и скидки" FontSize="16" Foreground="#E65100" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="−10%" Click="Apply10PercentDiscount_Click" 
+                                        Background="#FF9800" Foreground="White" Padding="12,8" CornerRadius="4"/>
+                                <Button Content="−20%" Click="Apply20PercentDiscount_Click" 
+                                        Background="#F44336" Foreground="White" Padding="12,8" CornerRadius="4"/>
+                                <Button Content="−5000 ₸" Click="ApplyFixedDiscount_Click" 
+                                        Background="#9C27B0" Foreground="White" Padding="12,8" CornerRadius="4"/>
+                                <Button Content="3=2 🎮" Click="ApplyBuy2Get1Discount_Click" 
+                                        Background="#4CAF50" Foreground="White" Padding="12,8" CornerRadius="4"/>
+                                <Button Content="❌ Сброс" Click="ClearDiscounts_Click" 
+                                        Background="#607D8B" Foreground="White" Padding="12,8" CornerRadius="4"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
                     <!-- ===== ТОВАРЫ ===== -->
-                    <StackPanel>
-                        <!-- Товар 1 -->
-                        <Border BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,0,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="120"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="200"/>
-                                </Grid.ColumnDefinitions>
-
-                                <Image Width="100" Height="100" Source="Images/product1.jpg" Stretch="UniformToFill"/>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,10,0">
-                                    <TextBlock x:Name="NameText1"
-                                               Text="Смартфон Apple iPhone 17 Pro 12/256GB Deep Blue"
-                                               TextWrapping="Wrap" FontSize="14" Margin="0,0,0,10"/>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="3">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button x:Name="MinusBtn1" Click="Minus_Click"
-                                                        Width="30" Height="30" Background="White" BorderThickness="0"
-                                                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
-                                                    <TextBlock Text="−" FontSize="18" FontWeight="Bold" Margin="0,-2,0,0"/>
-                                                </Button>
-                                                <Border Width="30" Height="30" Background="White">
-                                                    <TextBlock x:Name="QuantityText1" Text="1"
-                                                               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
-                                                </Border>
-                                                <Button x:Name="PlusBtn1" Click="Plus_Click"
-                                                        Width="30" Height="30" Background="White" BorderThickness="0"
-                                                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
-                                                    <TextBlock Text="+" FontSize="14" FontWeight="Bold"/>
-                                                </Button>
-                                            </StackPanel>
-                                        </Border>
-                                        <TextBlock x:Name="PriceText1" Text="859990"
-                                                   FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="15,0,0,0"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-
-                        <!-- Товар 2 -->
-                        <Border BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,0,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="120"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="200"/>
-                                </Grid.ColumnDefinitions>
-
-                                <Image Width="100" Height="100" Source="Images/product2.jpg" Stretch="UniformToFill"/>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,10,0">
-                                    <TextBlock x:Name="NameText2"
-                                               Text="Машинки Ideal Серия 2, масштаб 1/30-1/39"
-                                               TextWrapping="Wrap" FontSize="14" Margin="0,0,0,10"/>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="3">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button x:Name="MinusBtn2" Click="Minus_Click"
-                                                        Width="30" Height="30" Background="White" BorderThickness="0"
-                                                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
-                                                    <TextBlock Text="−" FontSize="18" FontWeight="Bold" Margin="0,-2,0,0"/>
-                                                </Button>
-                                                <Border Width="30" Height="30" Background="White">
-                                                    <TextBlock x:Name="QuantityText2" Text="1"
-                                                               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
-                                                </Border>
-                                                <Button x:Name="PlusBtn2" Click="Plus_Click"
-                                                        Width="30" Height="30" Background="White" BorderThickness="0"
-                                                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
-                                                    <TextBlock Text="+" FontSize="14" FontWeight="Bold"/>
-                                                </Button>
-                                            </StackPanel>
-                                        </Border>
-                                        <TextBlock x:Name="PriceText2" Text="7800"
-                                                   FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="15,0,0,0"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-
-                        <!-- Товар 3 -->
-                        <Border BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,0,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="120"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="200"/>
-                                </Grid.ColumnDefinitions>
-
-                                <Image Width="100" Height="100" Source="Images/product3.jpg" Stretch="UniformToFill"/>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,10,0">
-                                    <TextBlock x:Name="NameText3"
-                                               Text="Встраиваемая посудомоечная машина Gorenje GV520E11"
-                                               TextWrapping="Wrap" FontSize="14" Margin="0,0,0,10"/>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border BorderBrush="#D0D0D0" BorderThickness="1" CornerRadius="3">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button x:Name="MinusBtn3" Click="Minus_Click"
-                                                        Width="30" Height="30" Background="White" BorderThickness="0"
-                                                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
-                                                    <TextBlock Text="−" FontSize="18" FontWeight="Bold" Margin="0,-2,0,0"/>
-                                                </Button>
-                                                <Border Width="30" Height="30" Background="White">
-                                                    <TextBlock x:Name="QuantityText3" Text="1"
-                                                               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
-                                                </Border>
-                                                <Button x:Name="PlusBtn3" Click="Plus_Click"
-                                                        Width="30" Height="30" Background="White" BorderThickness="0"
-                                                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
-                                                    <TextBlock Text="+" FontSize="14" FontWeight="Bold"/>
-                                                </Button>
-                                            </StackPanel>
-                                        </Border>
-                                        <TextBlock x:Name="PriceText3" Text="169990"
-                                                   FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="15,0,0,0"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
+                    <StackPanel x:Name="ProductsPanel">
+                        <!-- Товары будут добавляться динамически -->
                     </StackPanel>
 
-                    <Button x:Name="ConfirmBtn" Click="ConfirmOrder_Click"
-                            Content="Заказ подтверждаю" Height="45" Background="#4CAF50" Foreground="White"
-                            FontSize="16" FontWeight="Bold" BorderThickness="0"/>
+                    <Button Content="Подтвердить заказ" Background="#E53935" Foreground="White"
+                            Width="180" Height="40" Margin="0,20,0,0" HorizontalAlignment="Center"
+                            Click="ConfirmOrder_Click"/>
                 </StackPanel>
             </Border>
         </StackPanel>
@@ -158,36 +63,30 @@
         <!-- Правая часть -->
         <Border Grid.Column="1" BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="10" Padding="20">
             <StackPanel>
-                <TextBlock x:Name="CountText" Text="Товаров: 3 шт." FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock x:Name="TotalItemsText" Text="Товаров: 0 шт." FontSize="14" FontWeight="SemiBold"/>
                 <Border Height="1" Background="#E5E5E5" Margin="0,10,0,10"/>
+
                 <TextBlock Text="Итого" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                     <TextBlock Text="Сумма" FontSize="14" Width="100"/>
-                    <TextBlock x:Name="SubtotalText" Text="0 ₸" FontSize="14" FontWeight="Bold" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="TotalAmountText" Text="0 ₸" FontSize="14" FontWeight="Bold" HorizontalAlignment="Right"/>
                 </StackPanel>
 
-                <!-- Блок скидок -->
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                    <TextBlock Text="Скидка" FontSize="14" Width="100"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <TextBox x:Name="DiscountBox" Width="60" Height="24" Text="0" Margin="0,0,5,0"/>
-                        <TextBlock Text="%" VerticalAlignment="Center"/>
-                        <Button x:Name="ApplyDiscountBtn" Click="ApplyDiscount_Click"
-                                Content="Применить" Margin="10,0,0,0" Height="24"/>
-                    </StackPanel>
-                </StackPanel>
+
+
+                <Border Height="1" Background="#E5E5E5" Margin="0,5,0,10"/>
 
                 <StackPanel Orientation="Horizontal" Margin="0,10,0,20">
                     <TextBlock Text="К оплате" FontSize="18" FontWeight="Bold" Width="100"/>
-                    <TextBlock x:Name="TotalText" Text="0 ₸" FontSize="20" FontWeight="Bold" Foreground="#E53935" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="FinalAmountText" Text="0 ₸" FontSize="20" FontWeight="Bold" Foreground="#E53935" HorizontalAlignment="Right"/>
                 </StackPanel>
-
-                <Button x:Name="SaveBtn" Click="SaveCart_Click"
-                        Content="Сохранить корзину" Height="32" Background="#2196F3" Foreground="White"
-                        FontSize="14" FontWeight="Bold" BorderThickness="0" Margin="0,0,0,10"/>
-                <Button x:Name="OrderBtn" Click="ConfirmOrder_Click"
-                        Content="Заказ подтверждаю" Height="45" Background="#4CAF50" Foreground="White"
-                        FontSize="16" FontWeight="Bold" BorderThickness="0"/>
+                <!-- Блок скидок -->
+                <StackPanel x:Name="DiscountsPanel" Margin="0,5,0,5">
+                    <!-- Скидки будут добавляться динамически -->
+                </StackPanel>
+                <Button Content="Заказ подтверждаю" Height="45" Background="#4CAF50" Foreground="White" 
+                        FontSize="16" FontWeight="Bold" BorderThickness="0" CornerRadius="5"
+                        Click="ConfirmOrder_Click"/>
             </StackPanel>
         </Border>
     </Grid>

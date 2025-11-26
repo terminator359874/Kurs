@@ -4,7 +4,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Kurs.vcxproj">
+  <Project Path="Kurs.vcxproj" Id="2be19e70-c575-45eb-a330-9bb9d3cc0a92">
     <Deploy />
   </Project>
 </Solution>
